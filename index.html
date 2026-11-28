@@ -63,7 +63,7 @@ const teamFactor=clamp(.91+(c[2]-75)*.006,.82,1.10);
 const position=posWeight[g.pos]??.2;
 const styleFactor={poacher:1.24,target:1.12,winger:.91,creator:.72,box:.78,destroyer:.48,defender:.35,keeper:0,complete:1}[g.style]??1;
 const ageFactor=g.age<20?.82:g.age<24?.94:g.age<32?1:g.age<36?.91:.78;
-let goals=keeper?0:Math.round(apps*position*(.055+quality*.72)*shoot*teamFactor*styleFactor*ageFactor*(rand(88,112)/100));
+let goals=keeper?0:Math.round(apps*position*(.055+quality*.72)*shooting*teamFactor*styleFactor*ageFactor*(rand(88,112)/100));
 if(g.pos==="DC"&&g.ovr>=90)goals=Math.max(goals,Math.round(apps*(.55+(g.ovr-90)*.045)*(g.style==="poacher"?1.12:1)*(rand(88,112)/100)));
 goals=clamp(goals,0,75);
 const assistPosition={DC:.13,SD:.19,EI:.25,ED:.25,MCO:.32,MC:.19,MCD:.10,LI:.12,LD:.12,DFC:.025,POR:0};
