@@ -59,7 +59,7 @@ function train(){if(!g||g.retired)return;if((g.trainingLeft??3)<=0){alert("No te
 function toggleCheats(){g.cheats=$("cheat").checked;$("cheatbox").classList.toggle("hidden",!g.cheats)}
 function adjust(){if(!g.cheats)return;let d=+$("ovradj").value;g.ovr=clamp(g.ovr+d,40,99);Object.keys(g.attrs).forEach(k=>g.attrs[k]=clamp(g.attrs[k]+d,25,99));render()}
 function potential(){if(g.cheats){g.potential=+$("pot").value;render()}}
-function retire(){if(!confirm("¿Confirmas tu retirada? Podrás consultar tu historia y empezar otra carrera."))return;g.retired=true;let c=g.clubs.find(x=>x.to===null);if(c)c.to=g.year;news("Te has retirado a los "+g.age+" años.");render();save(false)}
+function retire(){if(g.age<42){alert("En este modo carrera la retirada es obligatoria a los 42 años.");return}if(!confirm("¿Confirmas tu retirada?"))return;g.retired=true;let c=g.clubs.find(x=>x.to===null);if(c)c.to=g.year;news("Te has retirado a los "+g.age+" años.");render();save(false)}
 function restart(){if(confirm("¿Comenzar otra carrera? Guarda antes si quieres conservar esta partida.")){g=null;$("game").classList.add("hidden");$("create").classList.remove("hidden")}}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));if(b.dataset.tab==="season")leagueTable()});
 if(localStorage.getItem("fcm_save"))$("saveStatus").textContent="Partida guardada disponible";
