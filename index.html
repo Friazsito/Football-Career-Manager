@@ -118,7 +118,7 @@ news("Tu media ha cambiado "+(growth>0?"+":"")+growth+".");if(g.seasons%2===0){l
 let seasonAwards=g.awards.filter(x=>x.startsWith(seasonLabel)).map(x=>x.split(" · ")[1]);
 let seasonPhrase=goals>=40&&titles.length>=3?'Una temporada irrepetible. Genio y figura para la historia.':titles.length>=3?'Lo has ganado prácticamente todo: para no olvidarlo jamás.':rank===1?'Campeón. El trabajo bien hecho tiene recompensa.':goals>=35?'Delantero imparable: los libros de historia toman nota.':'Cada temporada escribe un capítulo más de tu leyenda.';let summary="<h2>Resumen de temporada "+(g.year-1)+"-"+g.year+"</h2><p><b>"+seasonPhrase+"</b></p><p>Clasificación: "+rank+"º · Partidos: "+apps+" · Goles: "+goals+" · Asistencias: "+assists+"</p><p>Títulos: "+(titles.join(", ")||"Ninguno")+"</p><p>Premios: "+(seasonAwards.join(", ")||"Ninguno")+"</p><p>Media final: "+g.ovr+" · Reputación: "+g.rep+"/100</p>";
 $("seasonSummary").innerHTML=summary;$("seasonSummary").classList.remove("hidden");if(titles.length||seasonAwards.length)showCelebration(titles,seasonAwards,seasonLabel);
-g.trainingLeft=g.paceMode==="intense"?8:6;g.fitness=Math.max(20,(g.fitness||90)-12);if(g.injuryWeeks>0)g.injuryWeeks=Math.max(0,g.injuryWeeks-8);g.contractYears=Math.max(0,(g.contractYears||3)-1);
+g.trainingLeft=6;g.fitness=Math.max(20,(g.fitness||90)-12);if(g.injuryWeeks>0)g.injuryWeeks=Math.max(0,g.injuryWeeks-8);g.contractYears=Math.max(0,(g.contractYears||3)-1);
 if(g.age>=45){g.retired=true;let active=g.clubs.find(x=>x.to===null);if(active)active.to=g.year;news("Retirada obligatoria a los 45 años.");$("seasonSummary").innerHTML+="<h3>Retirada automática a los 45 años.</h3>";alert("Has cumplido 45 años: fin de tu carrera.")}
 g.offers=[];offers(false);render();save(false)
 }
